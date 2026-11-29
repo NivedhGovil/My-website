@@ -1989,6 +1989,84 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 }
 
 .piece-list, .book-list { list-style: none; margin: 30px 0 76px; padding: 0; }
+/* ---------- Built with ----------
+   The toolkit as one band under the hero. Twenty names is a lot of
+   colour if each one is a filled block, so the colour shrinks to a dot
+   and the chip itself stays the page's own grey. The row reads as a
+   list rather than as twenty competing buttons, and the names are
+   legible in both themes because the hue never touches the text. */
+.tools {
+  margin: calc(var(--s-5) * -1) 0 var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tools-h {
+  margin: 0 0 var(--s-3);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tool-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-strip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  white-space: nowrap;
+}
+
+.tool-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand, var(--accent));
+  /* A ring, so a dot the colour of the paper behind it still reads. */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+/* Several of these marks are nearly black, which disappears against a
+   dark page. Lifting them towards the paper keeps each one its own
+   colour without losing it. */
+:root[data-theme="dark"] .tool-dot {
+  background: color-mix(in oklab, var(--brand, var(--accent)) 62%, #ffffff);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tool-dot {
+    background: color-mix(in oklab, var(--brand, var(--accent)) 62%, #ffffff);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+}
+
+@media (max-width: 620px) {
+  .tools { padding: var(--s-3) var(--s-4); margin-top: calc(var(--s-4) * -1); }
+  .tool-strip { gap: 6px; }
+  .tool-strip li { padding: 5px 11px 5px 9px; }
+}
+
+
 /* ---------- A project with a picture of its output ----------
    The weather analyzer draws a chart, so the card shows the chart. */
 .sw-shot {

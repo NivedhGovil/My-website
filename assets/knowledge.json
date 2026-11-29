@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "Every entry here is taken from a page of this site. Nothing in this file says anything the site does not already say. To teach the chatbot something new, add an entry: give it text in Nivedh's own words, the words someone might search with, and the page it came from.",
   "entries": [
     {
@@ -798,6 +798,45 @@
       "source": {
         "label": "Courses and competitions",
         "url": "software.html#contributions"
+      }
+    },
+    {
+      "id": "tools",
+      "topic": "What he builds with",
+      "text": "The tools I use: NumPy, pandas, Matplotlib, Arduino, Python, HTML5, scikit-learn, ESP32, machine learning, JavaScript, Markdown, Git, MicroPython, Colab, KiCad, Scratch, Hugging Face, Kaggle, Streamlit and Onshape.",
+      "keywords": [
+        "tool",
+        "tools",
+        "toolkit",
+        "stack",
+        "tech",
+        "technologies",
+        "use",
+        "uses",
+        "built with",
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "scikit",
+        "sklearn",
+        "esp32",
+        "javascript",
+        "markdown",
+        "git",
+        "micropython",
+        "colab",
+        "kicad",
+        "scratch",
+        "hugging",
+        "face",
+        "streamlit",
+        "onshape",
+        "html5",
+        "skills"
+      ],
+      "source": {
+        "label": "Built with",
+        "url": "software.html"
       }
     }
   ]
