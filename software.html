@@ -72,7 +72,7 @@
        theme. The dot carries each tool's own colour; the word carries
        the meaning, so nothing here depends on seeing the dot. -->
   <section class="tools" aria-labelledby="tools-h">
-    <h2 class="tools-h" id="tools-h">Built with</h2>
+    <h2 class="tools-h" id="tools-h">Tech stack</h2>
     <ul class="tool-strip">
       <li style="--brand: #4dabcf"><span class="tool-dot" aria-hidden="true"></span>NumPy</li>
       <li style="--brand: #150458"><span class="tool-dot" aria-hidden="true"></span>pandas</li>
@@ -111,12 +111,16 @@
         <p class="sw-links"><a class="sw-demo" href="https://sw-crawl.vercel.app/" target="_blank" rel="noopener">Open the demo</a><a class="sw-repo" href="https://github.com/NivedhGovil/SW-Crawl" target="_blank" rel="noopener">GitHub</a></p>
       </div>
       <!-- The project itself, running here. SW-Crawl is a static page of
-           HTML and a stylesheet on Vercel - no script, no audio and no
-           framing refusal, checked in its own repository - so it sits in
-           the page exactly as it is served. Its crawl runs without
-           stopping and the project has no reduced-motion handling of its
-           own, so site.js holds it behind a button for anyone who has
-           asked for less movement. -->
+           HTML, a stylesheet and one small script on Vercel - no audio
+           and no framing refusal, checked in its own repository - so it
+           sits in the page exactly as it is served. That script is a
+           listener added to SW-Crawl so this page can pause its crawl
+           across the origin boundary; the control above the frame says
+           Pause when it answers and Stop when it does not. The crawl
+           also runs without stopping and the project has no
+           reduced-motion handling of its own, so site.js holds the whole
+           thing behind a button for anyone who has asked for less
+           movement. -->
       <div class="live-embed" data-embed>
         <p class="live-head">
           <span class="live-chip">Live</span>

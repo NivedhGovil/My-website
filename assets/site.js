@@ -366,11 +366,13 @@
 
      So the control asks first. On load it pings the frame; if SW-Crawl
      answers, the button is a real Pause that freezes the crawl where it
-     is. If nothing answers -- which is the case today -- the button says
-     Stop instead and does what it says: unloads the frame, which ends
-     the motion and the work, and loads it again on the next press. The
-     label always matches the behaviour, and the day a listener is added
-     to SW-Crawl the same button becomes a pause with no change here.
+     is. SW-Crawl now carries that listener, so it answers and the button
+     is a Pause. The Stop path below is still here and still right: if
+     that deploy ever lags, is rolled back, or the frame fails to load,
+     nothing answers the ping and the button says Stop instead and does
+     what it says -- unloads the frame, ending the motion and the work,
+     and loads it again on the next press. The label always matches the
+     behaviour, whichever of the two is true at the time.
 
      Separately: the project has no reduced-motion handling of its own,
      so where the reader has asked for less movement the frame's src is

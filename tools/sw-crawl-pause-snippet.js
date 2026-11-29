@@ -1,25 +1,28 @@
 /* ---------------------------------------------------------------------
-   This file does not belong to this site. It is a snippet for the OTHER
-   repository -- github.com/NivedhGovil/SW-Crawl -- and nothing here
-   loads it.
+   This code is NOT part of this site and nothing here loads it. It is a
+   copy of the listener that now lives at the bottom of index.html in
+   the OTHER repository -- github.com/NivedhGovil/SW-Crawl -- kept here
+   so the reason the pause button works is written down next to the
+   button.
 
    WHY IT EXISTS
-   The Software page runs SW-Crawl in a frame, and has a button beside
-   it. Because SW-Crawl is served from its own origin, this site cannot
+   The Software page runs SW-Crawl in a frame, with a control above it.
+   Because SW-Crawl is served from its own origin, this site cannot
    reach into the frame to stop the animation: contentDocument comes
    back null and reading styleSheets throws a SecurityError. The one
    channel left open is postMessage, and that only works if the page
-   inside the frame is listening.
+   inside the frame is listening. This is that listener.
 
-   So today the button says "Stop the crawl" and unloads the frame,
-   which is honest about what it does. Paste the code below at the end
-   of SW-Crawl's index.html, inside a <script> tag, and deploy it: the
-   button on the portfolio notices the answer and relabels itself to
-   "Pause the crawl" on its own. Nothing on this site needs changing.
+   The control pings the frame on load. Because SW-Crawl answers, the
+   button reads "Pause the crawl" and freezes it in place. If that
+   deploy is ever rolled back the ping goes unanswered, and the button
+   falls back to "Stop the crawl", which unloads the frame instead --
+   so the page stays honest either way.
 
-   The listener only answers messages that name the app, replies to the
-   origin that asked, and does nothing but start and stop an animation,
-   so there is nothing here for a stranger to abuse.
+   If this ever needs restoring, paste the code below at the end of
+   SW-Crawl's index.html inside a <script> tag. It answers only messages
+   that name the app, replies only to the origin that asked, and does
+   nothing but start and stop an animation.
    ------------------------------------------------------------------ */
 
 addEventListener('message', function (event) {
