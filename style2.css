@@ -2067,6 +2067,143 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 }
 
 
+/* ---------- A published package ----------
+   The one project here that is installed rather than opened, so the
+   card is built around the line you would type to get it, and shows
+   what the function does rather than describing it twice. */
+.sw-project.sw-pkg .sw-body { gap: var(--s-3); }
+
+/* The four facts a package is judged on, as a row of labelled values
+   rather than another paragraph. */
+.pkg-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pkg-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--ink);
+}
+.pkg-facts span {
+  color: var(--ink-soft);
+  font-size: var(--t-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The install line, set as a terminal line because that is where it is
+   going. The copy button site.js puts after the code sits inside the
+   same box, so the whole thing reads as one control. */
+.pkg-install {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 11px 12px 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-alt);
+  overflow-x: auto;
+}
+.pkg-prompt { color: var(--accent); font-family: var(--font-mono); font-weight: 700; }
+/* Kept on one line: a hyphen is a break point, and the package name
+   was splitting across it. The copy button reads textContent, which
+   this does not touch. */
+.pkg-install .nb { white-space: nowrap; }
+.pkg-install code {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  white-space: nowrap;
+}
+.pkg-install .copy-btn { margin-left: 0; vertical-align: 0; flex: none; }
+
+/* Inline code in the description: the two times that catch people out. */
+.sw-pkg .sw-body p code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--paper-alt);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* --- what the function does, as a column of in and out --- */
+.pkg-demo {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.pkg-demo-h {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+}
+.pkg-demo-h code { font: inherit; }
+
+.pkg-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+
+/* Three columns, so every arrow lines up and the outputs read down the
+   page as a column of results. */
+.pkg-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+}
+.pkg-rows .in  { color: var(--ink-soft); text-align: right; }
+.pkg-rows .arr { color: var(--accent); text-align: center; }
+.pkg-rows .out { color: var(--ink); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .pkg-demo { border-left: 0; border-top: 1px solid var(--line); padding: var(--s-4); }
+}
+/* On a narrow screen the command is wider than the box, and letting it
+   scroll pushed the copy button off the right-hand edge -- which is the
+   one thing on this card worth reaching. So it wraps instead, at the
+   space in the middle. What gets copied is the element's text, so
+   wrapping changes nothing about that. */
+@media (max-width: 620px) {
+  .pkg-install {
+    align-items: flex-start;
+    overflow-x: visible;
+    padding-right: 10px;
+  }
+  /* break-word, not anywhere, so it breaks at the space between "pip
+     install" and the name rather than through the middle of the name;
+     the smaller size is what lets the name fit on its own line. */
+  .pkg-install code {
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: var(--t-micro);
+  }
+  .pkg-install .copy-btn { margin-top: -3px; }
+}
+
+@media (max-width: 420px) {
+  .pkg-install { padding-left: 11px; }
+  .pkg-install code { font-size: var(--t-micro); }
+}
+
+
 /* ---------- A project with a picture of its output ----------
    The weather analyzer draws a chart, so the card shows the chart. */
 .sw-shot {

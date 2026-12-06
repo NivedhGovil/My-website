@@ -152,6 +152,50 @@
       </div>
     </article>
 
+    <!-- The one thing here that is published rather than deployed: a
+         package anyone can install. Everything in it -- the version, the
+         Python it needs, the licence, the examples -- is from the
+         package's own metadata on PyPI and its README, not written out
+         by hand. -->
+    <article class="sw-project sw-feature sw-pkg" data-sw="pkg">
+      <div class="sw-body">
+        <span class="sw-kind">PyPI package</span>
+        <h2>time-format-converter</h2>
+        <p>A lightweight utility to convert 12-hour (AM/PM) time strings into
+        24-hour format. It handles the two cases that catch people out &mdash;
+        <code>12:00 AM</code> is midnight, <code>12:00 PM</code> is noon &mdash;
+        and takes single-digit hours, lowercase <code>am</code> and <code>pm</code>,
+        missing spaces, and seconds where there are any. Written on the standard
+        library alone, so it brings nothing else with it.</p>
+
+        <ul class="pkg-facts">
+          <li><span>Version</span> 0.1.1</li>
+          <li><span>Python</span> 3.8 and up</li>
+          <li><span>Licence</span> MIT</li>
+          <li><span>Dependencies</span> none</li>
+        </ul>
+
+        <p class="pkg-install">
+          <span class="pkg-prompt" aria-hidden="true">$</span>
+          <code data-copy="install command">pip install <span class="nb">time-format-converter</span></code>
+        </p>
+
+        <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter" target="_blank" rel="noopener">GitHub</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter/blob/main/docs/usage.md" target="_blank" rel="noopener">Docs</a></p>
+      </div>
+
+      <!-- The four examples in the package's own README, run through its
+           own function. In goes the left, out comes the right. -->
+      <div class="pkg-demo">
+        <p class="pkg-demo-h"><code>convert_time()</code></p>
+        <ul class="pkg-rows">
+          <li><span class="in">"12:00 AM"</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">"00:00"</span></li>
+          <li><span class="in">"09:15 am"</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">"09:15"</span></li>
+          <li><span class="in">"12:30 PM"</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">"12:30"</span></li>
+          <li><span class="in">"07:45:10 PM"</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">"19:45:10"</span></li>
+        </ul>
+      </div>
+    </article>
+
     <article class="sw-project sw-wide" data-sw="math">
       <span class="sw-kind">Python</span>
       <h2>MathCanvas</h2>

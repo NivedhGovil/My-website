@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "note": "Every entry here is taken from a page of this site. Nothing in this file says anything the site does not already say. To teach the chatbot something new, add an entry: give it text in Nivedh's own words, the words someone might search with, and the page it came from.",
   "entries": [
     {
@@ -335,7 +335,7 @@
     {
       "id": "software",
       "topic": "His software",
-      "text": "I have written SW-Crawl, a one-page CSS animation carrying a story called The Cosmic Spark; MathCanvas, a maths and physics explorer in Streamlit; Culina AI; Culinary Guide; Hangman, a Python terminal game; and the Weekly Weather Analyzer.",
+      "text": "I have written SW-Crawl, a one-page CSS animation carrying a story called The Cosmic Spark; MathCanvas, a maths and physics explorer in Streamlit; Culina AI; Culinary Guide; Hangman, a Python terminal game; and the Weekly Weather Analyzer; and time-format-converter, a package published on PyPI that converts 12-hour AM/PM time strings into 24-hour format.",
       "keywords": [
         "software",
         "code",
@@ -836,6 +836,36 @@
       ],
       "source": {
         "label": "Tech stack",
+        "url": "software.html"
+      }
+    },
+    {
+      "id": "pypi",
+      "topic": "time-format-converter, on PyPI",
+      "text": "time-format-converter is a package of mine published on PyPI. You install it with pip install time-format-converter. It converts 12-hour AM/PM time strings into 24-hour format, getting midnight and noon right, and taking single-digit hours, lowercase am and pm, missing spaces and seconds. It is version 0.1.1, needs Python 3.8 or newer, is MIT licensed and has no dependencies.",
+      "keywords": [
+        "time-format-converter",
+        "timeformatconverter",
+        "pypi",
+        "pip",
+        "package",
+        "install",
+        "published",
+        "library",
+        "time",
+        "format",
+        "converter",
+        "12-hour",
+        "24-hour",
+        "convert",
+        "am",
+        "pm",
+        "midnight",
+        "noon",
+        "mit"
+      ],
+      "source": {
+        "label": "Software",
         "url": "software.html"
       }
     }

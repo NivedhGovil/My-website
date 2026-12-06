@@ -327,15 +327,18 @@
     wide.addEventListener('change', function (e) { if (e.matches) setOpen(false); });
   })();
 
-  /* ---------------- Copy the email ----------------
-     Saves selecting a long address by hand. The tick is the only
-     confirmation, so it holds long enough to be read. */
-  var mail = document.querySelector('.detail a[href^="mailto:"], .d-value a[href^="mailto:"]');
-  if (mail && navigator.clipboard) {
+  /* ---------------- Copy to clipboard ----------------
+     Saves selecting something long and exact by hand: an address, an
+     install command. The tick is the only confirmation, so it holds
+     long enough to be read. One button, used wherever a bit of text is
+     there to be taken rather than read. */
+  function addCopyButton(target, what) {
+    if (!target || !navigator.clipboard) return;
+
     var copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'copy-btn';
-    copy.setAttribute('aria-label', 'Copy the email address');
+    copy.setAttribute('aria-label', 'Copy the ' + what);
     copy.innerHTML =
       '<svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -344,18 +347,26 @@
       '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M4 12.5 9 17.5 20 6.5"/></svg>';
-    mail.after(copy);
+
+    var done = what.charAt(0).toUpperCase() + what.slice(1) + ' copied';
+    target.after(copy);
     copy.addEventListener('click', function () {
-      navigator.clipboard.writeText(mail.textContent.trim()).then(function () {
+      navigator.clipboard.writeText(target.textContent.trim()).then(function () {
         copy.classList.add('done');
-        copy.setAttribute('aria-label', 'Email address copied');
+        copy.setAttribute('aria-label', done);
         setTimeout(function () {
           copy.classList.remove('done');
-          copy.setAttribute('aria-label', 'Copy the email address');
+          copy.setAttribute('aria-label', 'Copy the ' + what);
         }, 1800);
       }).catch(function () {});
     });
   }
+
+  addCopyButton(document.querySelector('.detail a[href^="mailto:"], .d-value a[href^="mailto:"]'),
+                'email address');
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    addCopyButton(el, el.getAttribute('data-copy') || 'text');
+  });
 
   /* ---------------- The embedded project, and its controls ----------
      SW-Crawl runs its crawl on a 220s loop and lives on its own origin,
