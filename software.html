@@ -168,11 +168,14 @@
         missing spaces, and seconds where there are any. Written on the standard
         library alone, so it brings nothing else with it.</p>
 
+        <!-- The four values carrying data-pypi are rewritten by
+             tools/pypi.py, which the daily workflow runs against the
+             package's own metadata. Edit them there, not here. -->
         <ul class="pkg-facts">
-          <li><span>Version</span> 0.1.1</li>
-          <li><span>Python</span> 3.8 and up</li>
-          <li><span>Licence</span> MIT</li>
-          <li><span>Dependencies</span> none</li>
+          <li><span class="k">Version</span> <span data-pypi="version">0.1.2</span></li>
+          <li><span class="k">Python</span> <span data-pypi="python">3.8 and up</span></li>
+          <li><span class="k">Licence</span> <span data-pypi="license">MIT</span></li>
+          <li><span class="k">Dependencies</span> <span data-pypi="deps">none</span></li>
         </ul>
 
         <p class="pkg-install">
@@ -180,7 +183,7 @@
           <code data-copy="install command">pip install <span class="nb">time-format-converter</span></code>
         </p>
 
-        <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter" target="_blank" rel="noopener">GitHub</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter/blob/main/docs/usage.md" target="_blank" rel="noopener">Docs</a></p>
+        <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter" target="_blank" rel="noopener">GitHub</a><a class="sw-repo" data-pypi-link="Documentation" href="https://github.com/NivedhGovil/time-format-converter/tree/main/docs" target="_blank" rel="noopener">Docs</a></p>
       </div>
 
       <!-- The four examples in the package's own README, run through its

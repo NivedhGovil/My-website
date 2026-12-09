@@ -89,6 +89,21 @@
         <span class="wip">In progress</span>
       </figcaption>
     </figure>
+
+    <figure class="design">
+      <img src="assets/led-chaser-schematic.png" width="767" height="520"
+           alt="The LED Chaser schematic: a 555 timer clocking a CD4017 decade counter, which drives ten LEDs in turn"
+           loading="lazy" decoding="async">
+      <figcaption>
+        <span class="design-title">LED Chaser</span>
+        <span class="design-meta">Drawn in EasyEDA</span>
+        <p class="design-note">A 555 timer sends out pulses, and the trimmer
+        potentiometer sets how fast by changing how quickly the capacitor
+        charges. Each pulse moves a CD4017 decade counter on by one, which
+        turns the previous LED off and the next one on, so the light runs
+        along the row of ten.</p>
+      </figcaption>
+    </figure>
 <!--
     <figure class="design">
       <img src="assets/photo-placeholder.svg" alt="" loading="lazy" decoding="async">
@@ -116,6 +131,25 @@
         <p class="design-note">Controlling an LED with a switch and an LDR.
           During the night, the switch automatically switches on due to the LDR.
           Uses mounting holes too.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="design">
+      <img src="assets/led-chaser-3d.png" width="443" height="560"
+           alt="A 3D render of the LED Chaser board: ten LEDs in a row down one side, with the 555 timer, the decade counter and the trimmer potentiometer beside them"
+           loading="lazy" decoding="async">
+      <figcaption>
+        <span class="design-title">LED Chaser</span>
+        <span class="design-meta">Laid out in EasyEDA &middot; Gerbers and KiCad files in the repository</span>
+        <p class="design-note">Ten LEDs that light one after another. No
+        firmware: a 555 timer and a CD4017 decade counter do the whole thing
+        between them, and the potentiometer sets the speed. The repository
+        carries the schematic, the board, the Gerbers, a bill of materials
+        priced part by part, and a journal of how it went.</p>
+        <p class="design-files design-out">
+          <a href="https://github.com/NivedhGovil/LED-Chaser" target="_blank" rel="noopener">The repository &rarr;</a>
+          <a href="https://heypcb.ai/world/b/67351edde689" target="_blank" rel="noopener">This board on HeyPCB &rarr;</a>
+        </p>
       </figcaption>
     </figure>
   </div>

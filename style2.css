@@ -398,9 +398,24 @@ article.prose .byline { margin: 0 0 30px; }
   letter-spacing: 0.02em;
 }
 
+/* The opposite of .wip: something that is finished. Same shape, so a
+   row of cards reads consistently whichever state they are in. */
+.done-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--c-achievements-tt);
+  color: var(--c-achievements);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* Beside a title rather than above it: the badge qualifies the heading,
    so it sits on the same line and takes no vertical space of its own. */
-h3 .wip, h2 .wip {
+h3 .wip, h2 .wip, h3 .done-tag, h2 .done-tag {
   margin: 0 0 0 10px;
   vertical-align: 2px;
 }
@@ -1338,6 +1353,16 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   transform: rotate(45deg) translate(-2px, -2px) scale(0.8);
 }
 
+/* That mark is a download arrow, which is right for a file and wrong
+   for a link that takes you somewhere. These links carry their own
+   arrow in the text, so they drop it and sit in a row instead. */
+.design .design-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--s-3);
+}
+.design .design-out a::before { display: none; }
+
 /* ---------- Literary: five doors, five shapes ----------
    The page says "pick a door below", and a row of five identical cards
    is not five doors, it is one door drawn five times. Each category now
@@ -2091,7 +2116,9 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   font-size: var(--t-meta);
   color: var(--ink);
 }
-.pkg-facts span {
+/* .k is the label; the value beside it is left alone, because a
+   workflow rewrites it and it should look like what it is. */
+.pkg-facts .k {
   color: var(--ink-soft);
   font-size: var(--t-micro);
   letter-spacing: 0.1em;

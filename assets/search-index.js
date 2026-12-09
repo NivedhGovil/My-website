@@ -253,7 +253,7 @@ window.SEARCH_INDEX = [
 "url": "software.html",
 "section": "Software",
 "kind": "Software",
-"meta": "Version 0.1.1, Python 3.8 and up, Licence MIT, Dependencies none, \"12:00 AM\"\u2192\"00:00\", \"09:15 am\"\u2192\"09:15\", \"12:30 PM\"\u2192\"12:30\", \"07:45:10 PM\"\u2192\"19:45:10\"",
+"meta": "Version 0.1.2, Python 3.8 and up, Licence MIT, Dependencies none, \"12:00 AM\"\u2192\"00:00\", \"09:15 am\"\u2192\"09:15\", \"12:30 PM\"\u2192\"12:30\", \"07:45:10 PM\"\u2192\"19:45:10\"",
 "text": "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format. It handles the two cases that catch people out \u2014 12:00 AM is midnight, 12:00 PM is noon \u2014 and takes single-digit hours, lowercase am and pm, missing spaces, and seconds where there are any. Written on the standard library alone, so it brings nothing else with it."
 },
 {

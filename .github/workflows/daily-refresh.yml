@@ -1,0 +1,78 @@
+name: Daily refresh
+
+# Two things on the site come from somewhere else and go stale on their
+# own: the contribution calendar, which needs a GitHub token the static
+# site cannot hold, and the package card, whose version changes whenever
+# a release is published. Both are fetched here once a day. When either
+# has changed, the result is committed, which is what makes Vercel
+# rebuild and puts the change on the site.
+
+on:
+  schedule:
+    # 04:23 UTC, which is a little before 10am in Vadodara. Not on the
+    # hour, because that is when every other scheduled job in the world
+    # runs and GitHub queues them.
+    - cron: '23 4 * * *'
+  # So the calendar appears the moment this lands rather than tomorrow.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-refresh.yml'
+      - 'tools/contributions.py'
+      - 'tools/pypi.py'
+  # And so it can be run by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the calendar
+        env:
+          # The repository's own token is enough for public contribution
+          # data. If it ever is not, add a personal access token with the
+          # read:user scope as a secret named CONTRIBUTIONS_TOKEN and this
+          # will prefer it without any other change.
+          GH_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: NivedhGovil
+        run: python3 -I tools/contributions.py
+
+      - name: Refresh the package card from PyPI
+        # No token needed: PyPI's metadata is public. The script rewrites
+        # only the four marked values and the links in software.html, and
+        # refuses rather than guesses if a marker has gone.
+        run: python3 -I tools/pypi.py
+
+      - name: Commit whatever changed
+        run: |
+          FILES="assets/contributions.json assets/package.json software.html"
+          if [ -z "$(git status --porcelain -- $FILES)" ]; then
+            echo "Nothing has changed since the last run."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- $FILES
+          # Name whichever of the two actually moved, so the history says
+          # what happened rather than always saying the same thing.
+          MSG="Daily refresh"
+          CAL=$(git diff --cached --name-only -- assets/contributions.json)
+          PKG=$(git diff --cached --name-only -- assets/package.json software.html)
+          if [ -n "$CAL" ] && [ -n "$PKG" ]; then
+            MSG="Update the contribution calendar and the package card"
+          elif [ -n "$CAL" ]; then
+            MSG="Update the contribution calendar"
+          elif [ -n "$PKG" ]; then
+            MSG="Update the package card from PyPI"
+          fi
+          git commit -m "$MSG"
+          git push

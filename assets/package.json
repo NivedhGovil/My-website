@@ -1,0 +1,18 @@
+{
+  "package": "time-format-converter",
+  "version": "0.1.2",
+  "summary": "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.",
+  "requires_python": ">=3.8",
+  "license": "MIT",
+  "dependencies": "none",
+  "urls": {
+    "Author-info": "https://nivedhgovil.vercel.app",
+    "Documentation": "https://github.com/NivedhGovil/time-format-converter/tree/main/docs",
+    "Homepage": "https://github.com/NivedhGovil/time-format-converter"
+  },
+  "releases": [
+    "0.1.0",
+    "0.1.1",
+    "0.1.2"
+  ]
+}

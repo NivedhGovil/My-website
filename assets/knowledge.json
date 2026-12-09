@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-09",
   "note": "Every entry here is taken from a page of this site. Nothing in this file says anything the site does not already say. To teach the chatbot something new, add an entry: give it text in Nivedh's own words, the words someone might search with, and the page it came from.",
   "entries": [
     {
@@ -271,16 +271,23 @@
     {
       "id": "robot",
       "topic": "The robotic arm",
-      "text": "I am currently making a robotic arm. It is in progress, and the details are in its GitHub repository.",
+      "text": "I built a robotic arm, and it is finished. It is a six-axis twin arm: a leader arm you move by hand and a follower that mirrors it over teleoperation, on Waveshare ST3215-HS serial-bus smart servos through a Bus Servo Driver HAT, off a 12V supply, on a 3D-printed frame. The CAD, the code, the wiring and a recorded dataset are in its GitHub repository.",
       "keywords": [
         "robot",
         "robotic",
         "arm",
         "making",
-        "current",
-        "currently",
         "working on",
-        "in progress"
+        "finished",
+        "completed",
+        "done",
+        "six-axis",
+        "servo",
+        "servos",
+        "teleoperation",
+        "twin",
+        "leader",
+        "follower"
       ],
       "source": {
         "label": "Build highlights",
@@ -842,7 +849,7 @@
     {
       "id": "pypi",
       "topic": "time-format-converter, on PyPI",
-      "text": "time-format-converter is a package of mine published on PyPI. You install it with pip install time-format-converter. It converts 12-hour AM/PM time strings into 24-hour format, getting midnight and noon right, and taking single-digit hours, lowercase am and pm, missing spaces and seconds. It is version 0.1.1, needs Python 3.8 or newer, is MIT licensed and has no dependencies.",
+      "text": "time-format-converter is a package of mine published on PyPI. You install it with pip install time-format-converter. It converts 12-hour AM/PM time strings into 24-hour format, getting midnight and noon right, and taking single-digit hours, lowercase am and pm, missing spaces and seconds. It needs Python 3.8 or newer, is MIT licensed and has no dependencies.",
       "keywords": [
         "time-format-converter",
         "timeformatconverter",
@@ -867,6 +874,34 @@
       "source": {
         "label": "Software",
         "url": "software.html"
+      }
+    },
+    {
+      "id": "ledchaser",
+      "topic": "LED Chaser",
+      "text": "The LED Chaser is a board I designed: ten LEDs that light one after another, with no firmware. A 555 timer sends out pulses and a trimmer potentiometer sets how fast; each pulse moves a CD4017 decade counter on by one, turning the previous LED off and the next on. The schematic, the board, the Gerbers, a priced bill of materials and a journal are in its GitHub repository.",
+      "keywords": [
+        "led",
+        "chaser",
+        "pcb",
+        "board",
+        "555",
+        "timer",
+        "cd4017",
+        "decade",
+        "counter",
+        "easyeda",
+        "gerber",
+        "gerbers",
+        "potentiometer",
+        "ten",
+        "lights",
+        "sequence",
+        "heypcb"
+      ],
+      "source": {
+        "label": "Electrical",
+        "url": "electrical.html"
       }
     }
   ]
