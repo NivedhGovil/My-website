@@ -116,9 +116,12 @@ def main():
 
     out = {
         "user": LOGIN,
-        "generated": datetime.datetime.now(datetime.timezone.utc).strftime(
-            "%Y-%m-%dT%H:%M:%SZ"
-        ),
+        # The date, not the moment. The page prints this as "Last checked
+        # <date>" and never shows a time, so seconds in here changed the
+        # file on every run and made the workflow commit when nothing had
+        # actually happened -- two runs a minute apart produced a commit
+        # whose only difference was this field.
+        "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "total": calendar["totalContributions"],
         "weeks": weeks,
     }
