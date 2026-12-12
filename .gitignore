@@ -1,0 +1,4 @@
+# A byte-cache directory that appears whenever one of the scripts in
+# tools/ is imported rather than run. It is build output, not source.
+__pycache__/
+*.pyc
