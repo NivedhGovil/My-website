@@ -9,10 +9,13 @@ name: Daily refresh
 
 on:
   schedule:
-    # 04:23 UTC, which is a little before 10am in Vadodara. Not on the
-    # hour, because that is when every other scheduled job in the world
-    # runs and GitHub queues them.
-    - cron: '23 4 * * *'
+    # Once a day at noon IST, which is 06:30 UTC: GitHub schedules in UTC
+    # and has no notion of a time zone, so the conversion is done here.
+    # India does not observe daylight saving, so this stays at noon all
+    # year. A round time is a busy time on GitHub's scheduler, so the run
+    # may start a few minutes late; for a daily refresh that costs
+    # nothing.
+    - cron: '30 6 * * *'
   # So the calendar appears the moment this lands rather than tomorrow.
   push:
     branches: [main]
