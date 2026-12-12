@@ -1,11 +1,11 @@
 name: Daily refresh
 
-# Two things on the site come from somewhere else and go stale on their
-# own: the contribution calendar, which needs a GitHub token the static
-# site cannot hold, and the package card, whose version changes whenever
-# a release is published. Both are fetched here once a day. When either
-# has changed, the result is committed, which is what makes Vercel
-# rebuild and puts the change on the site.
+# Three things on the site are true somewhere else and go stale here on
+# their own: the contribution calendar, the version of the package, and
+# the place on a Kaggle leaderboard, which moves whenever anyone else
+# submits. Each is fetched once a day. When any of them has changed, the
+# result is committed, which is what makes Vercel rebuild and puts the
+# change on the site.
 
 on:
   schedule:
@@ -23,6 +23,7 @@ on:
       - '.github/workflows/daily-refresh.yml'
       - 'tools/contributions.py'
       - 'tools/pypi.py'
+      - 'tools/kaggle.py'
   # And so it can be run by hand from the Actions tab.
   workflow_dispatch:
 
@@ -55,9 +56,21 @@ jobs:
         # refuses rather than guesses if a marker has gone.
         run: python3 -I tools/pypi.py
 
+      - name: Check the Kaggle leaderboard
+        env:
+          # Kaggle's API needs a key. Add KAGGLE_USERNAME and KAGGLE_KEY
+          # under Settings, Secrets and variables, Actions. Until they
+          # exist the script says so and stops without failing the run,
+          # so the other two keep working.
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_COMPETITION: home-data-for-ml-course
+          KAGGLE_TEAM: Nivedh Govil
+        run: python3 -I tools/kaggle.py
+
       - name: Commit whatever changed
         run: |
-          FILES="assets/contributions.json assets/package.json software.html"
+          FILES="assets/contributions.json assets/package.json assets/kaggle.json software.html"
           if [ -z "$(git status --porcelain -- $FILES)" ]; then
             echo "Nothing has changed since the last run."
             exit 0
@@ -65,17 +78,24 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- $FILES
-          # Name whichever of the two actually moved, so the history says
-          # what happened rather than always saying the same thing.
-          MSG="Daily refresh"
-          CAL=$(git diff --cached --name-only -- assets/contributions.json)
-          PKG=$(git diff --cached --name-only -- assets/package.json software.html)
-          if [ -n "$CAL" ] && [ -n "$PKG" ]; then
-            MSG="Update the contribution calendar and the package card"
-          elif [ -n "$CAL" ]; then
-            MSG="Update the contribution calendar"
-          elif [ -n "$PKG" ]; then
-            MSG="Update the package card from PyPI"
+
+          # Name what actually moved, so the history says what happened
+          # rather than always saying the same thing. Each fetcher leaves
+          # its own record file, which is what makes this knowable; writing
+          # it as if-blocks rather than `test && thing`, because a false
+          # test there would end the step under `bash -e`.
+          PARTS=""
+          note () { if [ -n "$PARTS" ]; then PARTS="$PARTS, $1"; else PARTS="$1"; fi; }
+          if [ -n "$(git diff --cached --name-only -- assets/contributions.json)" ]; then
+            note "the contribution calendar"
           fi
-          git commit -m "$MSG"
+          if [ -n "$(git diff --cached --name-only -- assets/package.json)" ]; then
+            note "the package card"
+          fi
+          if [ -n "$(git diff --cached --name-only -- assets/kaggle.json)" ]; then
+            note "the leaderboard place"
+          fi
+          if [ -z "$PARTS" ]; then PARTS="the site"; fi
+
+          git commit -m "Update $PARTS"
           git push
