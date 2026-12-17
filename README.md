@@ -10,27 +10,6 @@ I've used **HTML**, **CSS**, and a little bit of **JavaScript**. There is no fra
 
 I wrote the words on this site. AI helped me with the CSS and the JavaScript, and later with the layout, the accessibility and the interactive parts listed below.
 
-## Pages
-
-| File | Description |
-| --- | --- |
-| `index.html` | Home page |
-| `literary.html` | My write-ups |
-| `articles.html` | Articles I have written |
-| `essays.html` | Essays I have written |
-| `research.html` | Research papers |
-| `poems.html` | Poems I have written |
-| `short-stories.html` | Short stories I have written |
-| `books.html` | Books I recommend |
-| `engineering.html` | Arduino builds, with a video of each |
-| `designs.html` | CAD models |
-| `electrical.html` | Schematics and PCB layouts |
-| `software.html` | Software projects, with code and demos |
-| `art.html` | My drawings |
-| `music.html` | Music (not filled in yet, so it is hidden from the menu) |
-| `about.html` | About me, and how to get in touch |
-| `404.html` | Shown when a link does not exist |
-| `pieces/` | The 17 pieces themselves, one file each |
 
 ## What the JavaScript does
 
@@ -68,16 +47,9 @@ python3 -m http.server
 ```
 and go to `http://localhost:8000`.
 
-## Tools
-
-| File | What it does |
-| --- | --- |
-| `tools/build.py` | Rebuilds `assets/search-index.js` from the pages. Run it after adding a piece. |
-| `tools/render_stl.py` | Renders a preview image from an STL file. |
 
 ## Images of the progress
 
 Here are some screenshots: <br>
 ![Code](assets/code.png) <br>
-![home page](assets/homepage.png) <br>
-![Electrical page](assets/pcb.png)
+
