@@ -249,14 +249,6 @@ window.SEARCH_INDEX = [
 "text": "A one-page tribute to the opening crawl from Star Wars, built to see how far plain CSS animation could be pushed. The text climbs away into a starfield over a space backdrop, and the story scrolling past is one I wrote myself. There is no framework and no JavaScript in it \u2014 only HTML and a stylesheet \u2014 and I kept a journal in the repository of what broke along the way and how I fixed it."
 },
 {
-"title": "time-format-converter",
-"url": "software.html",
-"section": "Software",
-"kind": "Software",
-"meta": "Version 0.1.2, Python 3.8 and up, Licence MIT, Dependencies none, \"12:00 AM\"\u2192\"00:00\", \"09:15 am\"\u2192\"09:15\", \"12:30 PM\"\u2192\"12:30\", \"07:45:10 PM\"\u2192\"19:45:10\"",
-"text": "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format. It handles the two cases that catch people out \u2014 12:00 AM is midnight, 12:00 PM is noon \u2014 and takes single-digit hours, lowercase am and pm, missing spaces, and seconds where there are any. Written on the standard library alone, so it brings nothing else with it."
-},
-{
 "title": "MathCanvas",
 "url": "software.html",
 "section": "Software",
@@ -273,20 +265,20 @@ window.SEARCH_INDEX = [
 "text": "A small recipe site with a page for each dish: garlic butter pasta, a caprese salad, a stir-fry with tofu and a veggie quesadilla. Each page carries a progress bar showing how hard the recipe is to cook, and a dialog box at the end holding a bonus link. It is almost entirely HTML, with just enough JavaScript to make the dialog work and no stylesheet at all."
 },
 {
-"title": "Hangman",
+"title": "Past the Patrol",
 "url": "software.html",
 "section": "Software",
 "kind": "Software",
-"meta": "Python",
-"text": "The word-guessing game, written in Python and played in the terminal. The computer picks a word at random, you guess one letter at a time, and every letter that is not in the word costs you an attempt. It is a single file that needs nothing beyond Python itself, and I packaged it with PyInstaller so it can be run on Windows without installing anything first."
+"meta": "JavaScript, Sprig",
+"text": "A small game written for Sprig, Hack Club\u2019s JavaScript game editor, and sent to it as a pull request. Sprig games are submitted that way rather than deployed; this one was closed without being merged, which is the state it is in and the reason it is here as a project rather than as a contribution."
 },
 {
-"title": "Weekly Weather Analyzer",
+"title": "Todo, in the terminal",
 "url": "software.html",
 "section": "Software",
 "kind": "Software",
-"meta": "Python, requests, pandas, Matplotlib",
-"text": "Ask it for a city and it fetches the past seven days of hourly temperature for that place from the free Open-Meteo API, works out the minimum, mean, median and maximum for each day, writes both the raw hours and the daily summary out as CSV, and plots the four statistics as a line chart. It is one Python file on top of requests, pandas and Matplotlib."
+"meta": "Go, Bubble Tea",
+"text": "A to-do application built as a terminal user interface, written in Go with Bubble Tea. Being made now."
 },
 {
 "title": "Literary",

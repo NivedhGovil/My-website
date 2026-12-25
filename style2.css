@@ -2249,6 +2249,179 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   border-radius: var(--radius-sm);
 }
 
+/* ---------- The projects, compact ----------
+   Each card used to pick its own width and shape. At four projects that
+   read as variety; at nine it read as noise, and every card was taller
+   than its content needed. One feature, because it runs in the page,
+   then a plain three-up row where every card is the same size and the
+   eye can compare them. */
+.sw-cards {
+  display: grid;
+  /* 240px, so three fit across the content width rather than two:
+     the point of the change was smaller boxes. */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--s-3);
+  margin: 0 0 var(--s-6);
+}
+
+.sw-cards .sw-project {
+  grid-column: auto;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.sw-cards .sw-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: var(--s-4);
+}
+
+.sw-cards .sw-project h2 { font-size: var(--t-sm); margin: 0; }
+.sw-cards .sw-project > .sw-body > p { font-size: var(--t-meta); line-height: 1.55; }
+.sw-cards .sw-links { margin-top: auto; padding-top: 4px; }
+
+/* A picture at the top of the card where the project has one, bounded so
+   one tall image cannot set the height of the whole row. */
+.sw-cards .sw-shot {
+  order: -1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.sw-cards .sw-shot img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 0;
+}
+.sw-cards .sw-tiles { margin: 0; }
+
+/* What state the thing is in, in a word. The dot agrees with the word;
+   the word carries it, so nothing depends on seeing colour. */
+.sw-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.sw-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.s-live { color: var(--c-achievements); }
+.s-wip  { color: var(--c-books); }
+.s-sent { color: var(--ink-soft); }
+
+/* The kind and the state share a line rather than stacking. */
+.sw-cards .sw-body .sw-kind { margin-bottom: 0; }
+.sw-cards .sw-body > .sw-kind + .sw-state { margin-top: -4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .sw-cards .sw-project:hover { transform: translateY(-3px); border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-cards .sw-project:hover { transform: none; }
+}
+
+/* ---------- Published packages ----------
+   Installed, not opened, so each one is built around the line you would
+   type. Two to a row, and the four facts the daily job keeps current. */
+.pkgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: var(--s-3);
+  list-style: none;
+  margin: 0 0 var(--s-3);
+  padding: 0;
+}
+
+.pkg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pkg-head { display: flex; align-items: center; gap: 10px; margin: 0; }
+.pkg-head h3 { margin: 0; font-family: var(--font-mono); font-size: var(--t-sm); letter-spacing: -0.01em; }
+.pkg-head h3 a { color: var(--accent); text-decoration: none; }
+.pkg-head h3 a:hover { text-decoration: underline; }
+
+/* Published and installable: the same mark the project cards use. */
+.pkg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-achievements);
+  flex: none;
+}
+
+.pkg-sum {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--t-meta);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.pkg-sum code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--paper-alt);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.pkg .pkg-facts { gap: var(--s-2) var(--s-3); }
+.pkg .pkg-demo {
+  flex: none;
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.pkg .sw-links { margin-top: auto; }
+
+.pkgs-all { margin: 0 0 var(--s-7); }
+
+/* ---------- Water House ----------
+   Three waves, drawn rather than fetched. */
+[data-ach="house"] .ach-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--card-accent, var(--accent)) 42%, transparent) 0 2px, transparent 2px),
+    repeating-radial-gradient(circle at 46% 118%,
+      transparent 0 14px,
+      color-mix(in oklab, var(--card-accent, var(--accent)) 44%, transparent) 14px 16px);
+  mask-image: radial-gradient(76% 86% at 60% 90%, #000, transparent 72%);
+}
+
+@media (max-width: 620px) {
+  .sw-cards { grid-template-columns: minmax(0, 1fr); }
+  .pkgs { grid-template-columns: minmax(0, 1fr); }
+  .pkg { padding: var(--s-3); }
+}
+
+
 /* ---------- Contributions ----------
    Work sent to other people's repositories. Each row carries the state
    of its pull request, in words as well as in colour, because the state

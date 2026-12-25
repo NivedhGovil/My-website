@@ -97,9 +97,12 @@
     </ul>
   </section>
 
+  <!-- One feature, because it runs in the page, then a compact row of
+       three. The cards were each a different width and shape, which
+       read as variety at four projects and as noise at seven. -->
   <div class="sw-grid">
 
-    <article class="sw-project sw-feature sw-live" data-sw="crawl">
+<article class="sw-project sw-feature sw-live" data-sw="crawl">
       <div class="sw-body">
         <span class="sw-kind">Web</span>
         <h2>SW-Crawl</h2>
@@ -152,42 +155,142 @@
       </div>
     </article>
 
-    <!-- The one thing here that is published rather than deployed: a
-         package anyone can install. Everything in it -- the version, the
-         Python it needs, the licence, the examples -- is from the
-         package's own metadata on PyPI and its README, not written out
-         by hand. -->
-    <article class="sw-project sw-feature sw-pkg" data-sw="pkg">
-      <div class="sw-body">
-        <span class="sw-kind">PyPI package</span>
-        <h2>time-format-converter</h2>
-        <p>A lightweight utility to convert 12-hour (AM/PM) time strings into
-        24-hour format. It handles the two cases that catch people out &mdash;
-        <code>12:00 AM</code> is midnight, <code>12:00 PM</code> is noon &mdash;
-        and takes single-digit hours, lowercase <code>am</code> and <code>pm</code>,
-        missing spaces, and seconds where there are any. Written on the standard
-        library alone, so it brings nothing else with it.</p>
+  </div>
 
-        <!-- The four values carrying data-pypi are rewritten by
-             tools/pypi.py, which the daily workflow runs against the
-             package's own metadata. Edit them there, not here. -->
-        <ul class="pkg-facts">
+  <div class="sw-cards">
+
+    <article class="sw-project" data-sw="math">
+      <div class="sw-body">
+        <span class="sw-kind">Python</span>
+        <h2>MathCanvas</h2>
+        <p>An interactive maths and physics explorer. It plots constant, linear, quadratic, sine, cosine and tangent curves; takes a small set of observations and returns the mean, median, standard deviation, variance and range with a bar chart beside them; and simulates projectile motion from a launch angle, speed and mass. Pick a mode, change an input, and the graph redraws. The whole interface is Streamlit, NumPy and Matplotlib &mdash; there is not a single HTML tag in it.</p>
+        <ul class="sw-tags"><li>Python</li>
+        <li>Streamlit</li>
+        <li>NumPy</li>
+        <li>Matplotlib</li></ul>
+        <p class="sw-links"><a class="sw-demo" href="https://mathcanvas.streamlit.app/" target="_blank" rel="noopener">Open the demo</a><a class="sw-repo" href="https://github.com/NivedhGovil/MathCanvas" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="weather">
+        <figure class="sw-shot">
+          <img src="assets/weekly-weather-chart.png" width="992" height="487"
+               alt="The chart the program draws: four lines across seven days, for the daily minimum, mean, median and maximum temperature"
+               loading="lazy" decoding="async">
+        </figure>
+      <div class="sw-body">
+        <span class="sw-kind">Python</span>
+        <h2>Weekly Weather Analyzer</h2>
+        <p>Ask it for a city and it fetches the past seven days of hourly temperature for that place from the free Open-Meteo API, works out the minimum, mean, median and maximum for each day, writes both the raw hours and the daily summary out as CSV, and plots the four statistics as a line chart. It is one Python file on top of requests, pandas and Matplotlib.</p>
+        <ul class="sw-tags"><li>Python</li>
+          <li>requests</li>
+          <li>pandas</li>
+          <li>Matplotlib</li></ul>
+        <p class="sw-links"><a class="sw-repo" href="https://github.com/NivedhGovil/weekly-weather-analyzer" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="culinary">
+      <div class="sw-body">
+        <span class="sw-kind">Web</span>
+        <h2>Culinary Guide</h2>
+        <p>A small recipe site with a page for each dish: garlic butter pasta, a caprese salad, a stir-fry with tofu and a veggie quesadilla. Each page carries a progress bar showing how hard the recipe is to cook, and a dialog box at the end holding a bonus link. It is almost entirely HTML, with just enough JavaScript to make the dialog work and no stylesheet at all.</p>
+        <ul class="sw-tags"><li>HTML</li>
+        <li>JavaScript</li></ul>
+        <p class="sw-links"><a class="sw-demo" href="https://culinaryguide-nivedh.vercel.app/" target="_blank" rel="noopener">Open the demo</a><a class="sw-repo" href="https://github.com/NivedhGovil/Culinary-Guide" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="hangman">
+        <p class="sw-tiles" aria-hidden="true"><span>H</span><span>A</span><span>N</span><span>G</span><span>M</span><span>A</span><span>N</span></p>
+      <div class="sw-body">
+        <span class="sw-kind">Python</span>
+        <h2>Hangman</h2>
+        <p>The word-guessing game, written in Python and played in the terminal. The computer picks a word at random, you guess one letter at a time, and every letter that is not in the word costs you an attempt. It is a single file that needs nothing beyond Python itself, and I packaged it with PyInstaller so it can be run on Windows without installing anything first.</p>
+        <ul class="sw-tags"><li>Python</li></ul>
+        <p class="sw-links"><a class="sw-repo" href="https://github.com/NivedhGovil/Hangman" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="patrol">
+      <div class="sw-body">
+        <span class="sw-kind">Game</span>
+        <span class="sw-state s-sent">Submitted</span>
+        <h2>Past the Patrol</h2>
+        <p>A small game written for Sprig, Hack Club&rsquo;s JavaScript game editor,
+        and sent to it as a pull request. Sprig games are submitted that way rather
+        than deployed; this one was closed without being merged, which is the state
+        it is in and the reason it is here as a project rather than as a
+        contribution.</p>
+        <ul class="sw-tags">
+          <li>JavaScript</li>
+          <li>Sprig</li>
+        </ul>
+        <p class="sw-links"><a class="sw-repo" href="https://github.com/hackclub/sprig/pull/4544" target="_blank" rel="noopener">The pull request</a><a class="sw-repo" href="https://github.com/hackclub/sprig" target="_blank" rel="noopener">Sprig</a></p>
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="todo">
+      <div class="sw-body">
+        <span class="sw-kind">Go</span>
+        <span class="sw-state s-wip">In progress</span>
+        <h2>Todo, in the terminal</h2>
+        <p>A to-do application built as a terminal user interface, written in Go
+        with Bubble Tea. Being made now.</p>
+        <ul class="sw-tags">
+          <li>Go</li>
+          <li>Bubble Tea</li>
+        </ul>
+        <!-- No repository link yet: none was given, and a guessed URL is
+             worse than none. Add the anchor here when there is one. -->
+      </div>
+    </article>
+
+    <article class="sw-project" data-sw="culina">
+      <div class="sw-body">
+        <span class="sw-kind">Web</span>
+        <h2>Culina AI</h2>
+        <p class="empty">Write a paragraph here: what Culina AI does, what you built it with, and what was hard about it.</p>
+        <p class="sw-links"><a class="sw-demo" href="https://culina-ai1.lovable.app/" target="_blank" rel="noopener">Open the demo</a></p>
+      </div>
+    </article>
+
+  </div>
+
+
+
+
+  <!-- Published rather than deployed. The four values on each card that
+       carry data-pypi are rewritten from the package's own metadata by
+       tools/pypi.py, which the daily job runs; edit them there. -->
+  <div class="big-head" id="packages">
+    <p class="pill">On PyPI</p>
+    <h2>Published <span>packages</span></h2>
+    <p>Things anyone can install with pip, rather than open in a browser.</p>
+  </div>
+
+  <ul class="pkgs">
+
+    <li class="pkg" data-pkg="time-format-converter">
+      <div class="pkg-head">
+        <h3><a href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">time-format-converter</a></h3>
+        <span class="pkg-dot" aria-hidden="true"></span>
+      </div>
+      <p class="pkg-sum">A lightweight utility to convert 12-hour (AM/PM) time strings into
+      24-hour format. It handles the two cases that catch people out &mdash;
+      <code>12:00 AM</code> is midnight, <code>12:00 PM</code> is noon &mdash; and takes
+      single-digit hours, lowercase <code>am</code> and <code>pm</code>, missing spaces,
+      and seconds where there are any.</p>
+      <ul class="pkg-facts">
           <li><span class="k">Version</span> <span data-pypi="version">0.1.2</span></li>
           <li><span class="k">Python</span> <span data-pypi="python">3.8 and up</span></li>
           <li><span class="k">Licence</span> <span data-pypi="license">MIT</span></li>
           <li><span class="k">Dependencies</span> <span data-pypi="deps">none</span></li>
         </ul>
-
-        <p class="pkg-install">
+      <p class="pkg-install">
           <span class="pkg-prompt" aria-hidden="true">$</span>
           <code data-copy="install command">pip install <span class="nb">time-format-converter</span></code>
         </p>
-
-        <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter" target="_blank" rel="noopener">GitHub</a><a class="sw-repo" data-pypi-link="Documentation" href="https://github.com/NivedhGovil/time-format-converter/tree/main/docs" target="_blank" rel="noopener">Docs</a></p>
-      </div>
-
-      <!-- The four examples in the package's own README, run through its
-           own function. In goes the left, out comes the right. -->
       <div class="pkg-demo">
         <p class="pkg-demo-h"><code>convert_time()</code></p>
         <ul class="pkg-rows">
@@ -197,72 +300,42 @@
           <li><span class="in">"07:45:10 PM"</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">"19:45:10"</span></li>
         </ul>
       </div>
-    </article>
+      <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/time-format-converter/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/time-format-converter" target="_blank" rel="noopener">GitHub</a><a class="sw-repo" data-pypi-link="Documentation" href="https://github.com/NivedhGovil/time-format-converter/tree/main/docs" target="_blank" rel="noopener">Docs</a></p>
+    </li>
 
-    <article class="sw-project sw-wide" data-sw="math">
-      <span class="sw-kind">Python</span>
-      <h2>MathCanvas</h2>
-      <p>An interactive maths and physics explorer. It plots constant, linear, quadratic, sine, cosine and tangent curves; takes a small set of observations and returns the mean, median, standard deviation, variance and range with a bar chart beside them; and simulates projectile motion from a launch angle, speed and mass. Pick a mode, change an input, and the graph redraws. The whole interface is Streamlit, NumPy and Matplotlib &mdash; there is not a single HTML tag in it.</p>
-      <ul class="sw-tags">
-        <li>Python</li>
-        <li>Streamlit</li>
-        <li>NumPy</li>
-        <li>Matplotlib</li>
-      </ul>
-      <p class="sw-links"><a class="sw-demo" href="https://mathcanvas.streamlit.app/" target="_blank" rel="noopener">Open the demo</a><a class="sw-repo" href="https://github.com/NivedhGovil/MathCanvas" target="_blank" rel="noopener">GitHub</a></p>
-    </article>
-
-    <article class="sw-project sw-narrow" data-sw="culina">
-      <span class="sw-kind">Web</span>
-      <h2>Culina AI</h2>
-      <p class="empty">Write a paragraph here: what Culina AI does, what you built it with, and what was hard about it.</p>
-      <p class="sw-links"><a class="sw-demo" href="https://culina-ai1.lovable.app/" target="_blank" rel="noopener">Open the demo</a></p>
-    </article>
-
-    <article class="sw-project" data-sw="culinary">
-      <span class="sw-kind">Web</span>
-      <h2>Culinary Guide</h2>
-      <p>A small recipe site with a page for each dish: garlic butter pasta, a caprese salad, a stir-fry with tofu and a veggie quesadilla. Each page carries a progress bar showing how hard the recipe is to cook, and a dialog box at the end holding a bonus link. It is almost entirely HTML, with just enough JavaScript to make the dialog work and no stylesheet at all.</p>
-      <ul class="sw-tags">
-        <li>HTML</li>
-        <li>JavaScript</li>
-      </ul>
-      <p class="sw-links"><a class="sw-demo" href="https://culinaryguide-nivedh.vercel.app/" target="_blank" rel="noopener">Open the demo</a><a class="sw-repo" href="https://github.com/NivedhGovil/Culinary-Guide" target="_blank" rel="noopener">GitHub</a></p>
-    </article>
-
-    <article class="sw-project" data-sw="hangman">
-      <span class="sw-kind">Python</span>
-      <h2>Hangman</h2>
-      <p>The word-guessing game, written in Python and played in the terminal. The computer picks a word at random, you guess one letter at a time, and every letter that is not in the word costs you an attempt. It is a single file that needs nothing beyond Python itself, and I packaged it with PyInstaller so it can be run on Windows without installing anything first.</p>
-      <ul class="sw-tags">
-        <li>Python</li>
-      </ul>
-      <p class="sw-tiles" aria-hidden="true"><span>H</span><span>A</span><span>N</span><span>G</span><span>M</span><span>A</span><span>N</span></p>
-      <p class="sw-links"><a class="sw-repo" href="https://github.com/NivedhGovil/Hangman" target="_blank" rel="noopener">GitHub</a></p>
-    </article>
-
-    <article class="sw-project sw-feature" data-sw="weather">
-      <div class="sw-body">
-        <span class="sw-kind">Python</span>
-        <h2>Weekly Weather Analyzer</h2>
-        <p>Ask it for a city and it fetches the past seven days of hourly temperature for that place from the free Open-Meteo API, works out the minimum, mean, median and maximum for each day, writes both the raw hours and the daily summary out as CSV, and plots the four statistics as a line chart. It is one Python file on top of requests, pandas and Matplotlib.</p>
-        <ul class="sw-tags">
-          <li>Python</li>
-          <li>requests</li>
-          <li>pandas</li>
-          <li>Matplotlib</li>
-        </ul>
-        <p class="sw-links"><a class="sw-repo" href="https://github.com/NivedhGovil/weekly-weather-analyzer" target="_blank" rel="noopener">GitHub</a></p>
+    <li class="pkg" data-pkg="args-count">
+      <div class="pkg-head">
+        <h3><a href="https://pypi.org/project/args-count/" target="_blank" rel="noopener">args-count</a></h3>
+        <span class="pkg-dot" aria-hidden="true"></span>
       </div>
-      <figure class="sw-shot">
-        <img src="assets/weekly-weather-chart.png" width="992" height="487"
-             alt="The chart the program draws: four lines across seven days, for the daily minimum, mean, median and maximum temperature"
-             loading="lazy" decoding="async">
-      </figure>
-    </article>
+      <p class="pkg-sum">A command-line utility that counts how often each word appears in the
+      arguments passed to it and prints the results sorted by frequency. It can ignore
+      letter case with <code>-i</code> and count from highest down with <code>-r</code>.</p>
+      <ul class="pkg-facts">
+        <li><span class="k">Version</span> <span data-pypi="version" data-pkg-for="args-count">0.1.1</span></li>
+        <li><span class="k">Python</span> <span data-pypi="python" data-pkg-for="args-count">3.8 and up</span></li>
+        <li><span class="k">Licence</span> <span data-pypi="license" data-pkg-for="args-count">MIT</span></li>
+        <li><span class="k">Dependencies</span> <span data-pypi="deps" data-pkg-for="args-count">none</span></li>
+      </ul>
+      <p class="pkg-install">
+        <span class="pkg-prompt" aria-hidden="true">$</span>
+        <code data-copy="install command">pip install <span class="nb">args-count</span></code>
+      </p>
+      <div class="pkg-demo">
+        <p class="pkg-demo-h"><code>args-count</code></p>
+        <ul class="pkg-rows">
+          <li><span class="in">a b a</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">b 1, a 2</span></li>
+          <li><span class="in">-i A a B</span><span class="arr" aria-hidden="true">&rarr;</span><span class="out">b 1, a 2</span></li>
+        </ul>
+      </div>
+      <p class="sw-links"><a class="sw-demo" href="https://pypi.org/project/args-count/" target="_blank" rel="noopener">View on PyPI</a><a class="sw-repo" href="https://github.com/NivedhGovil/args-count" target="_blank" rel="noopener">GitHub</a></p>
+    </li>
 
-  </div>
+  </ul>
 
+  <p class="section-note more-note pkgs-all">
+    <a href="https://pypi.org/user/NivedhGovil/" target="_blank" rel="noopener">Every package of mine on PyPI &rarr;</a>
+  </p>
 
   <!-- Not in the navigation, by request: it simply follows the projects.
        Every state below is the real state of the pull request on the day
