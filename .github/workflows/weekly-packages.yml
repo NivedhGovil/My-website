@@ -1,0 +1,69 @@
+name: Weekly package check
+
+# Once a week, ask PyPI what Nivedh has published and compare it with the
+# cards on the Software page. The daily job keeps the cards that exist
+# current; this one notices a package that has no card at all.
+#
+# It does not write a card. A card needs a sentence saying what the
+# package does, and that is worth writing rather than generating, so when
+# something new turns up this fails on purpose and the run's notification
+# carries the name.
+
+on:
+  schedule:
+    # Sunday at noon IST, which is 06:30 UTC. GitHub schedules in UTC and
+    # India does not observe daylight saving, so this stays at noon.
+    - cron: '30 6 * * 0'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly-packages.yml'
+      - 'tools/pypi_discover.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-packages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask PyPI what is published
+        id: discover
+        env:
+          PYPI_USER: NivedhGovil
+        # The script exits non-zero when it finds a package with no card.
+        # That is the signal, but the record it writes is still worth
+        # keeping, so the code is held and re-raised after the commit.
+        run: |
+          set +e
+          python3 -I tools/pypi_discover.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the record, if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- assets/pypi-packages.json)" ]; then
+            echo "The package list has not changed since the last run."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/pypi-packages.json
+          git commit -m "Update the list of published packages"
+          git push
+
+      - name: Fail if a package has no card
+        run: |
+          CODE="${{ steps.discover.outputs.code }}"
+          if [ "$CODE" != "0" ]; then
+            echo "::error::PyPI lists a package that the site has no card for. See the"
+            echo "::error::'Ask PyPI what is published' step above for the name and link."
+            exit 1
+          fi
+          echo "Every package on PyPI has a card."
