@@ -209,14 +209,6 @@ window.SEARCH_INDEX = [
 "text": "A tutorial demonstrating how to build an Arduino-controlled mini crane, including the assembly and connection of its electronic components."
 },
 {
-"title": "Tiranga on RGB LED \ud83c\uddee\ud83c\uddf3",
-"url": "engineering.html",
-"section": "Engineering",
-"kind": "Build",
-"meta": "Arduino",
-"text": "An Arduino project that uses an RGB LED to display the colours of the Indian national flag \u2014 saffron, white, and green."
-},
-{
 "title": "Dream backyard design",
 "url": "designs.html",
 "section": "Engineering",

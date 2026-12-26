@@ -3333,60 +3333,6 @@ article.prose ol.sources li { margin-bottom: 12px; }
   background: var(--accent);
 }
 
-/* --- Tiranga is about three colours, so the card carries them: a still
-       band at the edge, in the flag's own saffron, white and green. It
-       is a picture of the subject, not a simulation of the hardware. --- */
-.build-wide {
-  grid-column: span 6;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 0;
-  padding: 0;
-}
-.build-wide .build-body {
-  flex: 1 1 46%;
-  display: flex;
-  flex-direction: column;
-  padding: var(--s-5);
-}
-.build-wide .build-media { flex: 1 1 54%; display: flex; padding: var(--s-4); }
-.build-wide .build-media .clip video { aspect-ratio: 16 / 9; }
-
-/* The white band would vanish into the card without an edge on it. */
-.flag {
-  flex: 0 0 14px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: inset -1px 0 0 var(--line);
-}
-.flag i { flex: 1; }
-.flag i:nth-child(1) { background: #ff9933; }   /* saffron */
-.flag i:nth-child(2) { background: #ffffff; }
-.flag i:nth-child(3) { background: #138808; }   /* green */
-
-/* Two columns for the pair, one for everything wide. */
-@media (max-width: 900px) {
-  .builds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .build { grid-column: span 1; }
-  .build-feature, .build-wide { grid-column: span 2; }
-}
-
-/* Below this the side-by-side halves stop working: the video gets too
-   narrow to watch and the text too narrow to read. */
-@media (max-width: 720px) {
-  .build-feature, .build-wide { flex-direction: column; }
-  .build-feature .build-body, .build-wide .build-body { border-left: 0; padding: var(--s-4); }
-  .build-feature .build-media .clip video { height: auto; aspect-ratio: 16 / 9; }
-  .build-wide .build-media { padding: 0 var(--s-4) var(--s-4); }
-  .flag { flex: 0 0 10px; flex-direction: row; }
-}
-
-@media (max-width: 620px) {
-  .builds { grid-template-columns: minmax(0, 1fr); }
-  .build, .build-feature, .build-wide { grid-column: span 1; }
-}
-
-
 /* ---------- Fill-in placeholders ----------
    A slot waiting for real text. Replace the whole <div class="fill">
    with your own paragraphs and the dashed styling goes with it. */

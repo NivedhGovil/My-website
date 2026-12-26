@@ -204,7 +204,7 @@
     {
       "id": "builds",
       "topic": "What he has built",
-      "text": "I have built an Arduino Radar using an ultrasonic sensor on a servo motor, a tutorial for it, an Arduino crane tutorial, and a Tiranga on an RGB LED that shows the saffron, white and green of the Indian flag. Each one has a video.",
+      "text": "I have built an Arduino Radar using an ultrasonic sensor on a servo motor, a tutorial for it, and an Arduino crane tutorial. Each one has a video.",
       "keywords": [
         "build",
         "builds",
@@ -212,9 +212,6 @@
         "arduino",
         "radar",
         "crane",
-        "tiranga",
-        "led",
-        "rgb",
         "electronics",
         "projects",
         "hardware",
