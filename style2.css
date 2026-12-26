@@ -2518,23 +2518,55 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
    written underneath. */
 .shader-band {
   position: relative;
-  margin: 0 0 var(--s-6);
+  /* Edge to edge, the way the other full-bleed pieces on this site do
+     it, and tall enough to be the top of the page rather than a window
+     in it. The page heading sits on top of it. */
+  margin: 0 calc(50% - 50vw) var(--s-6);
+  width: 100vw;
   padding: 0;
   overflow: hidden;
   background: var(--paper-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .shader-band canvas {
   display: block;
   width: 100%;
-  height: clamp(190px, 26vw, 330px);
+  height: clamp(420px, 64vh, 700px);
   /* The buffer is deliberately smaller than this box, so let the browser
      smooth it rather than show the step. */
   image-rendering: auto;
   background: var(--paper-alt);
 }
+
+/* The section heading, carried onto the study. The panel is fully
+   opaque on purpose: text over a lit, moving, arbitrary picture cannot
+   be checked for contrast, and will not hold still for it either. On a
+   solid panel the words are exactly as readable as everywhere else, and
+   the colour sweep can still measure them. */
+.sh-head {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: min(var(--max), 100% - 48px);
+  transform: translateX(-50%);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.sh-head .masthead,
+.sh-head .page-head,
+.sh-head .hero { margin: 0; }
+.sh-head .masthead { padding: 0; border: 0; background: none; }
+
+/* Pages that keep their own header above the band get a shorter one:
+   there is no heading to make room for. */
+.shader-band:not(:has(.sh-head)) canvas { height: clamp(300px, 42vh, 460px); }
 
 /* Until a study has compiled there is nothing to look at, so the panel
    stays quiet instead of flashing an empty black rectangle. */
@@ -2551,13 +2583,24 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 .shader-band[data-shader-state="off"] .sh-cap { padding-left: 0; padding-right: 0; }
 .shader-band[data-shader-state="off"] .sh-controls { display: none; }
 
+/* The strip spans the full bleed and insets its words to the content
+   column with padding. Constraining its width instead left the band's
+   own colour showing down both sides as a stripe. */
 .sh-cap {
   display: grid;
   gap: 3px;
-  padding: var(--s-3) var(--s-4) var(--s-4);
+  padding: var(--s-3) max(var(--s-4), calc(50% - var(--max) / 2 + 12px)) var(--s-4);
   border-top: 1px solid var(--line);
   background: var(--card);
 }
+/* With a heading panel sitting on the bottom edge, the caption goes
+   above the study instead of under it. */
+.shader-band:has(.sh-head) .sh-cap {
+  order: -1;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.shader-band:has(.sh-head) { display: flex; flex-direction: column; }
 .shader-band[data-shader-state="off"] .sh-cap { border-top: 0; background: none; }
 
 .sh-title {
@@ -2582,7 +2625,8 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 .sh-controls {
   position: absolute;
   top: var(--s-3);
-  right: var(--s-3);
+  right: max(var(--s-3), calc(50% - var(--max) / 2 + 12px));
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -2614,12 +2658,55 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   .sh-btn { transition: none; }
 }
 
+/* With no canvas there is nothing for the heading to sit on, and an
+   absolutely positioned panel then hangs out of a band only as tall as
+   its caption, over whatever follows. Keyed on the state rather than on
+   width, because the canvas is also removed on a wide screen with no
+   WebGL2 or a study that would not compile. */
+/* With no canvas there is nothing to bleed, so the band stops bleeding:
+   left full width it pushed the heading and the credit flush against
+   the screen edge, outside the page's own gutter. */
+.shader-band[data-shader-state="off"] {
+  margin-left: 0;
+  margin-right: 0;
+  width: auto;
+  border-bottom: 0;
+}
+.shader-band[data-shader-state="off"] .sh-head {
+  position: static;
+  width: auto;
+  transform: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.shader-band[data-shader-state="off"] .sh-cap { padding-left: 0; padding-right: 0; }
+
 @media (max-width: 759px) {
-  /* The script removes the canvas here; keep the caption as a credit
-     line and drop the frame around it. */
-  .shader-band { background: none; border: 0; margin-bottom: var(--s-5); }
-  .shader-band .sh-cap { padding: 0; border-top: 0; background: none; }
+  /* The script removes the canvas here, so the band is a heading and a
+     credit line: no frame, no bleed, and back inside the page gutter. */
+  .shader-band {
+    margin: 0 0 var(--s-5);
+    width: auto;
+    background: none;
+    border: 0;
+  }
+  .shader-band .sh-cap {
+    padding: 0;
+    border-top: 0;
+    border-bottom: 0;
+    background: none;
+  }
   .shader-band .sh-note { display: none; }
+  .shader-band .sh-head {
+    position: static;
+    width: auto;
+    transform: none;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
 }
 
 

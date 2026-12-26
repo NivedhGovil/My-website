@@ -51,15 +51,6 @@
 
 <main class="wrap" id="main" tabindex="-1">
 
-  <div class="masthead">
-    <div class="page-head">
-      <p class="pill">Made by hand</p>
-      <h1>Art</h1>
-      <p>Drawings and paintings &mdash; the things I make away from a keyboard.</p>
-    </div>
-    <img class="section-banner" src="assets/cover-art.svg" alt="Overlapping shapes and a brush stroke">
-  </div>
-
   <!-- A GLSL study from gokayfem/glsl-studies (MIT), chosen for this
        section and for what it costs to draw. It is decoration: the page
        reads the same without it, and assets/shader.js refuses to start
@@ -67,6 +58,17 @@
        prefers-reduced-motion, and gives up if the frames come slowly. -->
   <figure class="shader-band" data-shader="art" data-shader-state="idle">
     <canvas aria-hidden="true"></canvas>
+    <div class="sh-head">
+      <div class="masthead">
+        <div class="page-head">
+          <p class="pill">Made by hand</p>
+          <h1>Art</h1>
+          <p>Drawings and paintings &mdash; the things I make away from a keyboard.</p>
+        </div>
+        <img class="section-banner" src="assets/cover-art.svg" alt="Overlapping shapes and a brush stroke">
+      </div>
+    </div>
+
     <figcaption class="sh-cap">
       <span class="sh-title">Dry brush bristle skips</span>
       <span class="sh-what">A dry brush dragged over paper, skipping where the tooth catches.</span>
