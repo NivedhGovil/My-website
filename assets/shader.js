@@ -33,6 +33,15 @@
   var STILL = 1.2;         // the still frame the project documents
   var MIN_WIDTH = 760;     // below this, no canvas at all
   var MAX_PIXELS = 620000; // buffer ceiling, about 1200x520
+  /* These studies frame one object in the middle of the picture, sized
+     against the SHORTER side of the viewport. Drawn straight into a
+     band three or four times wider than it is tall, that leaves the
+     subject small in the middle with a great deal of empty backdrop
+     around it -- which is exactly how it looked. So the buffer is drawn
+     at a squarer shape than the band, where the object is large, and
+     the canvas is then covered over the band and cropped left and
+     right. No shader was edited and no uniform was lied to. */
+  var RENDER_ASPECT = 1.6;
   var BUDGET = 34;         // ms between frames before this is too slow
   var SAMPLES = 30;        // frames to watch before judging
 
@@ -162,7 +171,8 @@
     // four times the work for a soft, slow-moving image where nobody is
     // counting pixels.
     var w = Math.round(rect.width);
-    var h = Math.round(rect.height);
+    // Not the band's own height: the shape the study is drawn at.
+    var h = Math.max(2, Math.round(w / RENDER_ASPECT));
     var scale = Math.min(1, Math.sqrt(MAX_PIXELS / (w * h)));
     w = Math.max(2, Math.round(w * scale));
     h = Math.max(2, Math.round(h * scale));

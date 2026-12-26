@@ -2535,8 +2535,14 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   display: block;
   width: 100%;
   height: clamp(420px, 64vh, 700px);
-  /* The buffer is deliberately smaller than this box, so let the browser
-     smooth it rather than show the step. */
+  /* The buffer is drawn at a squarer shape than this box, where the
+     study's subject is large, then covered over the band and cropped at
+     the sides. Drawn straight into a band this wide the subject sat
+     small in the middle of an empty backdrop. */
+  object-fit: cover;
+  object-position: center;
+  /* The buffer is also smaller than this box, so let the browser smooth
+     it rather than show the step. */
   image-rendering: auto;
   background: var(--paper-alt);
 }
@@ -2548,17 +2554,25 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
    the colour sweep can still measure them. */
 .sh-head {
   position: absolute;
-  left: 50%;
+  /* Sat on the page's own left edge, with the gutter as its padding, so
+     the heading lands on the same column as the body text below it at
+     any width. Offsetting the panel instead left the h1 27px adrift. */
+  left: max(0px, calc(50% - var(--max) / 2 - 1px));
   bottom: 0;
   z-index: 2;
-  width: min(var(--max), 100% - 48px);
-  transform: translateX(-50%);
-  padding: var(--s-5) var(--s-5) var(--s-4);
+  /* Narrow and to one side, so it stops sitting on the middle of the
+     picture, which is exactly where these studies put their subject. */
+  width: min(540px, calc(100% - 48px));
+  padding: var(--s-4) 24px var(--s-3);
   background: var(--paper);
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: var(--radius) var(--radius) 0 0;
 }
+/* The cover art beside the heading made the panel wide again, and it
+   is already the thing the study is standing in for. */
+.sh-head .section-banner { display: none; }
+.sh-head .masthead { display: block; }
 .sh-head .masthead,
 .sh-head .page-head,
 .sh-head .hero { margin: 0; }
@@ -2580,43 +2594,9 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 /* No WebGL2, too narrow, or the study would not compile: the canvas is
    removed and the panel collapses to its caption. */
 .shader-band[data-shader-state="off"] { background: none; border: 0; }
-.shader-band[data-shader-state="off"] .sh-cap { padding-left: 0; padding-right: 0; }
 .shader-band[data-shader-state="off"] .sh-controls { display: none; }
 
-/* The strip spans the full bleed and insets its words to the content
-   column with padding. Constraining its width instead left the band's
-   own colour showing down both sides as a stripe. */
-.sh-cap {
-  display: grid;
-  gap: 3px;
-  padding: var(--s-3) max(var(--s-4), calc(50% - var(--max) / 2 + 12px)) var(--s-4);
-  border-top: 1px solid var(--line);
-  background: var(--card);
-}
-/* With a heading panel sitting on the bottom edge, the caption goes
-   above the study instead of under it. */
-.shader-band:has(.sh-head) .sh-cap {
-  order: -1;
-  border-top: 0;
-  border-bottom: 1px solid var(--line);
-}
-.shader-band:has(.sh-head) { display: flex; flex-direction: column; }
-.shader-band[data-shader-state="off"] .sh-cap { border-top: 0; background: none; }
 
-.sh-title {
-  font-weight: 650;
-  font-size: var(--t-meta);
-  letter-spacing: -0.005em;
-}
-.sh-what,
-.sh-note,
-.sh-credit {
-  color: var(--ink-soft);
-  font-size: var(--t-micro);
-  line-height: 1.55;
-}
-.sh-note { font-family: var(--font-mono); }
-.sh-credit a { color: inherit; }
 
 /* Pointing across the band is only a hint where the study actually has
    the uniform for it, so the cursor only changes there. */
@@ -2681,7 +2661,6 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
   border: 0;
   border-radius: 0;
 }
-.shader-band[data-shader-state="off"] .sh-cap { padding-left: 0; padding-right: 0; }
 
 @media (max-width: 759px) {
   /* The script removes the canvas here, so the band is a heading and a
@@ -2692,14 +2671,7 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
     background: none;
     border: 0;
   }
-  .shader-band .sh-cap {
-    padding: 0;
-    border-top: 0;
-    border-bottom: 0;
-    background: none;
-  }
-  .shader-band .sh-note { display: none; }
-  .shader-band .sh-head {
+  .shader-band   .shader-band .sh-head {
     position: static;
     width: auto;
     transform: none;
