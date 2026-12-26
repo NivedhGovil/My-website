@@ -265,12 +265,12 @@ window.SEARCH_INDEX = [
 "text": "A small game written for Sprig, Hack Club\u2019s JavaScript game editor, and sent to it as a pull request. Sprig games are submitted that way rather than deployed; this one was closed without being merged, which is the state it is in and the reason it is here as a project rather than as a contribution."
 },
 {
-"title": "Todo, in the terminal",
+"title": "Bobalist",
 "url": "software.html",
 "section": "Software",
 "kind": "Software",
-"meta": "Go, Bubble Tea",
-"text": "A to-do application built as a terminal user interface, written in Go with Bubble Tea. Being made now."
+"meta": "Go, Bubble Tea, Bubbles",
+"text": "A to-do list that lives in the terminal, written in Go with Bubble Tea. You type a task and press Enter to add it, move with the arrow keys, tick one off with Space and delete it with d. It is built on the Elm architecture the library is named for: a model holding the state, a view that draws it, and an update that takes key presses and returns the next model. The repository also carries a guide that walks a beginner through building the whole thing in Go."
 },
 {
 "title": "Literary",

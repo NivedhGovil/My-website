@@ -1,18 +1,36 @@
 {
-  "package": "time-format-converter",
-  "version": "0.1.2",
-  "summary": "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.",
-  "requires_python": ">=3.8",
-  "license": "MIT",
-  "dependencies": "none",
-  "urls": {
-    "Author-info": "https://nivedhgovil.vercel.app",
-    "Documentation": "https://github.com/NivedhGovil/time-format-converter/tree/main/docs",
-    "Homepage": "https://github.com/NivedhGovil/time-format-converter"
+  "args-count": {
+    "dependencies": "none",
+    "license": "MIT",
+    "package": "args-count",
+    "releases": [
+      "0.1.1"
+    ],
+    "requires_python": ">=3.8",
+    "summary": "A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency.",
+    "urls": {
+      "Author-info": "https://nivedhgovil.vercel.app",
+      "Documentation": "https://github.com/NivedhGovil/args-count/blob/main/README.md",
+      "Homepage": "https://github.com/NivedhGovil/args-count/blob/main/README.md"
+    },
+    "version": "0.1.1"
   },
-  "releases": [
-    "0.1.0",
-    "0.1.1",
-    "0.1.2"
-  ]
+  "time-format-converter": {
+    "dependencies": "none",
+    "license": "MIT",
+    "package": "time-format-converter",
+    "releases": [
+      "0.1.0",
+      "0.1.1",
+      "0.1.2"
+    ],
+    "requires_python": ">=3.8",
+    "summary": "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.",
+    "urls": {
+      "Author-info": "https://nivedhgovil.vercel.app",
+      "Documentation": "https://github.com/NivedhGovil/time-format-converter/tree/main/docs",
+      "Homepage": "https://github.com/NivedhGovil/time-format-converter"
+    },
+    "version": "0.1.2"
+  }
 }
