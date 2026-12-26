@@ -70,6 +70,22 @@
     <img class="section-banner" src="assets/cover-engineering.svg" alt="Circuit board traces">
   </div>
 
+  <!-- A GLSL study from gokayfem/glsl-studies (MIT), chosen for this
+       section and for what it costs to draw. It is decoration: the page
+       reads the same without it, and assets/shader.js refuses to start
+       it on a narrow screen, drops it to a still under
+       prefers-reduced-motion, and gives up if the frames come slowly. -->
+  <figure class="shader-band" data-shader="engineering" data-shader-state="idle">
+    <canvas aria-hidden="true"></canvas>
+    <figcaption class="sh-cap">
+      <span class="sh-title">Cam and follower</span>
+      <span class="sh-what">A rotating cam lifting its follower, the motion every mechanism starts from.</span>
+      <span class="sh-note" data-shader-note>Switch the light and the view below.</span>
+      <span class="sh-credit">A study from <a href="https://github.com/gokayfem/glsl-studies" target="_blank" rel="noopener">glsl-studies</a> by G&ouml;kay Aydo&#287;an, MIT.</span>
+    </figcaption>
+    <div class="sh-controls" data-shader-controls></div>
+  </figure>
+
   <div class="section-intro">
         <p>Each build below has its own tab: what it does, what it is made of, and
     the video from the bench.
@@ -278,5 +294,6 @@
 
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js" data-base=""></script>
+<script src="assets/shader.js" defer></script>
 </body>
 </html>

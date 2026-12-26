@@ -66,6 +66,22 @@
     </div>
   </header>
 
+  <!-- A GLSL study from gokayfem/glsl-studies (MIT), chosen for this
+       section and for what it costs to draw. It is decoration: the page
+       reads the same without it, and assets/shader.js refuses to start
+       it on a narrow screen, drops it to a still under
+       prefers-reduced-motion, and gives up if the frames come slowly. -->
+  <figure class="shader-band" data-shader="software" data-shader-state="idle">
+    <canvas aria-hidden="true"></canvas>
+    <figcaption class="sh-cap">
+      <span class="sh-title">Silicon wafer die diffraction</span>
+      <span class="sh-what">A patterned wafer under a moving line source, splitting the light.</span>
+      <span class="sh-note" data-shader-note>Point across it to traverse the source over the wafer.</span>
+      <span class="sh-credit">A study from <a href="https://github.com/gokayfem/glsl-studies" target="_blank" rel="noopener">glsl-studies</a> by G&ouml;kay Aydo&#287;an, MIT.</span>
+    </figcaption>
+    <div class="sh-controls" data-shader-controls></div>
+  </figure>
+
   <!-- The toolkit, as Nivedh listed it, in his order. Drawn here rather
        than fetched from a badge service: twenty external images on every
        visit, for twenty words, is a bad trade, and these follow the
@@ -510,5 +526,6 @@
 
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js" data-base=""></script>
+<script src="assets/shader.js" defer></script>
 </body>
 </html>

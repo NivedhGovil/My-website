@@ -2510,6 +2510,119 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 }
 
 
+/* ---------- The shader band ----------
+   A GLSL study under the head of each section, in its own panel rather
+   than behind the words: these studies are pictures of objects, lit and
+   shaded, and no amount of scrim makes a heading sit safely on one.
+   Full width, its own frame, with what it is and where it came from
+   written underneath. */
+.shader-band {
+  position: relative;
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.shader-band canvas {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 26vw, 330px);
+  /* The buffer is deliberately smaller than this box, so let the browser
+     smooth it rather than show the step. */
+  image-rendering: auto;
+  background: var(--paper-alt);
+}
+
+/* Until a study has compiled there is nothing to look at, so the panel
+   stays quiet instead of flashing an empty black rectangle. */
+.shader-band[data-shader-state="idle"] canvas { opacity: 0; }
+.shader-band[data-shader-state="on"] canvas,
+.shader-band[data-shader-state="still"] canvas {
+  opacity: 1;
+  transition: opacity var(--d-slow) var(--ease);
+}
+
+/* No WebGL2, too narrow, or the study would not compile: the canvas is
+   removed and the panel collapses to its caption. */
+.shader-band[data-shader-state="off"] { background: none; border: 0; }
+.shader-band[data-shader-state="off"] .sh-cap { padding-left: 0; padding-right: 0; }
+.shader-band[data-shader-state="off"] .sh-controls { display: none; }
+
+.sh-cap {
+  display: grid;
+  gap: 3px;
+  padding: var(--s-3) var(--s-4) var(--s-4);
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+.shader-band[data-shader-state="off"] .sh-cap { border-top: 0; background: none; }
+
+.sh-title {
+  font-weight: 650;
+  font-size: var(--t-meta);
+  letter-spacing: -0.005em;
+}
+.sh-what,
+.sh-note,
+.sh-credit {
+  color: var(--ink-soft);
+  font-size: var(--t-micro);
+  line-height: 1.55;
+}
+.sh-note { font-family: var(--font-mono); }
+.sh-credit a { color: inherit; }
+
+/* Pointing across the band is only a hint where the study actually has
+   the uniform for it, so the cursor only changes there. */
+.shader-band[data-shader-open="yes"] canvas { cursor: ew-resize; }
+
+.sh-controls {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.sh-btn {
+  padding: 6px 12px;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  /* The study underneath can be any colour at all, so the buttons carry
+     their own opaque background rather than trusting the page's. */
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--d-fast) var(--ease),
+              transform var(--d-fast) var(--ease);
+}
+.sh-btn:hover { border-color: var(--accent); }
+.sh-btn:active { transform: translateY(1px); }
+.sh-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shader-band canvas { transition: none; }
+  .sh-btn { transition: none; }
+}
+
+@media (max-width: 759px) {
+  /* The script removes the canvas here; keep the caption as a credit
+     line and drop the frame around it. */
+  .shader-band { background: none; border: 0; margin-bottom: var(--s-5); }
+  .shader-band .sh-cap { padding: 0; border-top: 0; background: none; }
+  .shader-band .sh-note { display: none; }
+}
+
+
 /* ---------- Contributions ----------
    Work sent to other people's repositories. Each row carries the state
    of its pull request, in words as well as in colour, because the state
