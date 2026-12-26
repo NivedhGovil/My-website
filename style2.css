@@ -2422,6 +2422,94 @@ main.wrap > .cards:last-of-type { margin-bottom: 76px; }
 }
 
 
+/* ---------- The fan ----------
+   Stacked stills that spring apart when you point at them. At rest only
+   the top one reads as a picture; the two behind peek out just enough to
+   say there are more. Keyboard users get the same from :focus-within,
+   and anyone who has asked for less motion gets the spread without the
+   springing. */
+.fan {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(270px, 100%);
+  margin: 0;
+  /* Room under the stack for the two that spring out, reserved at rest
+     as well so nothing shifts when you point at it. The back card drops
+     54px and is turned 13 degrees, and turning a wide picture about its
+     centre pushes its corner lower still, which is why this is not 54. */
+  padding: 0 0 104px;
+  isolation: isolate;
+}
+
+.fan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.10);
+  transition: transform var(--d-slow) var(--ease),
+              box-shadow var(--d-slow) var(--ease);
+  will-change: transform;
+}
+
+/* The two behind are absolutely placed so the figure keeps the height of
+   one image: a fan that reserved three images' worth of space would have
+   left a hole under every card. */
+.fan .fan-b,
+.fan .fan-c {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+}
+.fan .fan-a { position: relative; z-index: 1; }
+
+.fan .fan-b { transform: translate(5px, 5px) rotate(1.4deg); }
+.fan .fan-c { transform: translate(10px, 10px) rotate(2.8deg); }
+
+/* Pinned to the bottom of the reserved space: in the flow it sat right
+   under the top image, and the fanned ones swung down across it. */
+.fan figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fan:hover .fan-a,
+  .fan:focus-within .fan-a {
+    transform: translate(-7px, -10px) rotate(-3deg);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.20);
+  }
+  .fan:hover .fan-b,
+  .fan:focus-within .fan-b {
+    transform: translate(27px, 19px) rotate(5.5deg);
+    box-shadow: 0 10px 22px rgb(0 0 0 / 0.16);
+  }
+  .fan:hover .fan-c,
+  .fan:focus-within .fan-c {
+    transform: translate(52px, 38px) rotate(10deg);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.14);
+  }
+  /* The spread reaches past the card's own edge, which is the point of
+     it, so that card stops clipping and comes forward over its
+     neighbour while it is open. */
+  .achievement:has(.fan) { position: relative; overflow: visible; }
+  .achievement:has(.fan:hover),
+  .achievement:has(.fan:focus-within) { z-index: 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan img { transition: none; }
+}
+
+
 /* ---------- Contributions ----------
    Work sent to other people's repositories. Each row carries the state
    of its pull request, in words as well as in colour, because the state
